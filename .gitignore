@@ -1,0 +1,36 @@
+# ---- .NET build output ----
+bin/
+obj/
+
+# ---- local .NET publish folders ----
+/app/
+/app-single/
+
+# ---- your personal settings (created next to the program when you run it) ----
+settings.txt
+
+# ---- Android Studio / Gradle ----
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ---- built files: attach these to a GitHub Release instead of committing them ----
+*.apk
+*.aab
+*.keystore
+*.jks
+ffmpeg.exe
+
+# ---- Windows ----
+Thumbs.db
+
+# ---- installer output ----
+installer/output/
+
+# Local downloads for the personal offline builder
+/installer/offline/cache/

@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- This is the project file. It tells .NET how to build our program. -->
+  <PropertyGroup>
+    <!-- WinExe = a normal window program (no black console window) -->
+    <OutputType>WinExe</OutputType>
+    <!-- net10.0-windows lets us use Windows-only stuff like windows and screen info -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- We need Windows Forms because it gives us the settings window and the Screen class -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <!-- The program file will be called SecondMonitor.exe -->
+    <AssemblyName>SecondMonitor</AssemblyName>
+    <Version>1.7.0</Version>
+  </PropertyGroup>
+
+  <!-- YOUR ICON: put a file called icon.ico in this folder (next to this project file).
+       If it exists, it becomes the icon of SecondMonitor.exe, the window and the tray icon.
+       If it does not exist, the build still works and a plain icon is used. -->
+  <PropertyGroup Condition="Exists('icon.ico')">
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('icon.ico')">
+    <EmbeddedResource Include="icon.ico" LogicalName="icon.ico" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <PortableFileName>$(AssemblyName)-$(Version).exe</PortableFileName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(LocalBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);LOCAL_BUILD</DefineConstants>
+    <PortableFileName>$(AssemblyName)-local.exe</PortableFileName>
+  </PropertyGroup>
+
+  <Target Name="VersionPortableExecutable" AfterTargets="Publish" Condition="'$(PublishSingleFile)' == 'true'">
+    <Move SourceFiles="$(PublishDir)$(AssemblyName).exe"
+          DestinationFiles="$(PublishDir)$(PortableFileName)" />
+    <Message Importance="high" Text="Portable executable: $(PublishDir)$(PortableFileName)" />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <EmbeddedResource Include="NAudio-LICENSE.txt" />
+    <None Update="NAudio-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" Condition="'$(PublishSingleFile)' != 'true'" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="WindowsDashboard/**/*.cs" />
+    <Compile Include="../pc/Performance.cs" />
+    <Compile Include="../pc/Calibration.cs" />
+    <Compile Include="../pc/ActivityLog.cs" Link="ActivityLog.cs" />
+    <Compile Include="../pc/AudioPacket.cs" />
+    <Compile Include="../pc/LiveStream.cs" />
+    <Compile Include="../pc/StreamHealth.cs" />
+    <Compile Include="../pc/TouchInjector.cs" />
+    <Compile Include="../pc/PenInjector.cs" />
+    <Compile Include="../pc/ScrollMotion.cs" />
+    <Compile Include="../pc/VideoPreset.cs" />
+    <Compile Include="../pc/StreamRecovery.cs" />
+    <Compile Include="../pc/TabletInfo.cs" />
+    <Compile Include="../pc/TabletKeyboard.cs" />
+    <Compile Include="../pc/MonitorActivation.cs" Link="MonitorActivation.cs" />
+    <Compile Include="../pc/MonitorLayoutStore.cs" Link="MonitorLayoutStore.cs" />
+    <Compile Include="../pc/DisplayTopology.cs" Link="DisplayTopology.cs" />
+    <Compile Include="../pc/MonitorConnection.cs" Link="MonitorConnection.cs" />
+    <Compile Include="../pc/DisplayModes.cs" Link="DisplayModes.cs" />
+    <Compile Include="../pc/DisplayPowerNotifications.cs" Link="DisplayPowerNotifications.cs" />
+    <Compile Include="../pc/TouchMessage.cs" Link="TouchMessage.cs" />
+    <Compile Include="../pc/AdbDiscovery.cs" />
+    <Compile Include="../pc/UsbRecovery.cs" Link="UsbRecovery.cs" />
+    <Compile Include="../pc/CommandRunner.cs" Link="CommandRunner.cs" />
+    <Compile Include="../pc/ShutdownGuard.cs" Link="ShutdownGuard.cs" />
+    <Compile Include="../pc/AviFrameReader.cs" Link="AviFrameReader.cs" />
+    <Compile Include="../pc/AppSettings.cs" Link="AppSettings.cs" />
+    <Compile Include="../pc/AppUpdates.cs" Link="AppUpdates.cs" />
+    <Compile Include="../pc/SetupDiagnostics.cs" Link="SetupDiagnostics.cs" />
+    <Compile Include="../pc/ToolFinder.cs" Link="ToolFinder.cs" />
+    <Compile Include="../pc/StreamEngine.cs" Link="StreamEngine.cs" />
+    <Compile Include="../pc/IStreamSession.cs" Link="IStreamSession.cs" />
+  </ItemGroup>
+</Project>
